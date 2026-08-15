@@ -253,7 +253,14 @@
     // ── Winner selection ──
     function pick() {
       var ids = Object.keys(fg).map(Number);
-      wId = ids[Math.floor(Math.random() * ids.length)];
+      // Exclude the last finger placed (prevent gaming)
+      var lastId = null, lastT = -Infinity;
+      for (var i = 0; i < ids.length; i++) {
+        if (fg[ids[i]].at > lastT) { lastT = fg[ids[i]].at; lastId = ids[i]; }
+      }
+      var candidates = ids.filter(function(id) { return id !== lastId; });
+      if (candidates.length === 0) candidates = ids;
+      wId = candidates[Math.floor(Math.random() * candidates.length)];
       var f = fg[wId];
       wColor = COLORS[f.ci];
       wPos = { x: f.x, y: f.y };

@@ -1,5 +1,5 @@
 // Simple cache-first service worker
-const CACHE = 'picker-cache-v6';
+const CACHE = 'picker-cache-v7';
 const PRECACHE = [
   './',
   './index.html',
